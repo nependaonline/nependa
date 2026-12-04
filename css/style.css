@@ -943,3 +943,22 @@ audio {
 .sheet-contact-prominent .sheet-wallets { padding-top: 8px; }
 .sheet-contact-prominent .wallet-row + .wallet-row { border-top: 0; }
 .faq-item .faq-answer { height: auto; overflow: hidden; transition: none; }
+
+/* discord profile typography */
+.sheet-page .profile-card {
+  font-family: 'Hanken Grotesk', sans-serif;
+}
+
+.sheet-page .profile-details h1 {
+  font-weight: 700;
+}
+
+.sheet-page .profile-bio {
+  font-weight: 400;
+  color: #C4C4C4;
+}
+
+/* introduction text color */
+.profile-intro-row .intro-copy .sheet-opening-line {
+  color: #C4C4C4;
+}
