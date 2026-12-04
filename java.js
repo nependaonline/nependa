@@ -1,3 +1,17 @@
+const cleanPaths = {
+    "/index.html": "/",
+    "/sheet.html": "/sheet",
+    "/diario.html": "/diario"
+};
+
+if (location.protocol !== "file:" && cleanPaths[location.pathname]) {
+    history.replaceState(
+        history.state,
+        "",
+        cleanPaths[location.pathname] + location.search + location.hash
+    );
+}
+
 /* nependa | sheet page interactions */
 (function () {
     'use strict';
@@ -352,19 +366,19 @@
     const page = pages[location.pathname];
     const timeout = 10 * 60 * 1000;
     const counter = document.getElementById('visit-counter');
-    const clientCounter = document.getElementById('client-counter');
-    if (clientCounter) clientCounter.textContent = document.querySelectorAll('.client-list > .client-entry').length;
     const get = key => { try { return localStorage.getItem(key); } catch (_) { return null; } };
     const put = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
     async function refreshCounter() {
         if (!counter) return;
         try {
-            const response = await fetch(endpoint, { cache: 'no-store' });
+            const response = await fetch(endpoint + '/sheet-count', { cache: 'no-store' });
             if (!response.ok) throw new Error('counter unavailable');
-            const [total, unique] = (await response.text()).trim().split(/\s+/).map(Number);
+            const value = (await response.text()).trim();
+            if (!/^\d+$/.test(value)) throw new Error('invalid count');
+            const total = Number(value);
             if (!Number.isSafeInteger(total) || total < 0) throw new Error('invalid count');
             counter.textContent = String(total);
-            if (Number.isSafeInteger(unique)) counter.title = unique + ' estimated unique visitors (all pages)';
+            counter.title = 'recorded visits to sheet (all time)';
         } catch (_) { counter.textContent = '—'; }
     }
     if (location.hostname !== 'nependa.online' || !page || get('eu') === '1') { refreshCounter(); return; }
@@ -434,3 +448,19 @@
         .catch(() => {})
         .finally(refreshCounter);
 }());
+
+if (location.protocol === "file:") {
+    const localPaths = {
+        "/": "index.html",
+        "/diario": "diario.html",
+        "/sheet": "sheet.html"
+    };
+
+    document.querySelectorAll("a[href]").forEach(link => {
+        const href = link.getAttribute("href");
+
+        if (localPaths[href]) {
+            link.setAttribute("href", localPaths[href]);
+        }
+    });
+}
