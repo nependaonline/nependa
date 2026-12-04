@@ -962,3 +962,11 @@ audio {
 .profile-intro-row .intro-copy .sheet-opening-line {
   color: #C4C4C4;
 }
+
+.music-row {
+  gap: 1ch;
+}
+
+.music-rating {
+  flex: 0 0 auto;
+}
