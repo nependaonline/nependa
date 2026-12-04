@@ -160,7 +160,6 @@ audio {
 }
 .sheet-portfolio {
   padding: 8px 0 30px;
-  border-bottom: 1px solid #303030;
   overflow: hidden;
 }
 .sheet-portfolio > h2 {
@@ -201,6 +200,19 @@ audio {
 .comparison-before .comparison-video {
   position: absolute;
   inset: 0;
+}
+/* Clip the labels to the same regions as their respective videos. */
+.comparison-label-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.comparison-label-layer-before {
+  clip-path: inset(0 calc(100% - var(--compare-position)) 0 0);
+}
+.comparison-label-layer-after {
+  clip-path: inset(0 0 0 var(--compare-position));
 }
 .comparison-label {
   position: absolute;
@@ -453,7 +465,6 @@ audio {
 /* service history */
 .sheet-clients {
   padding: 8px 0 28px;
-  border-bottom: 1px solid #303030;
 }
 .sheet-clients > h2 {
   margin-top: 20px;
@@ -696,7 +707,6 @@ audio {
 /* Expandable FAQ */
 .sheet-faq {
   padding: 8px 0 22px;
-  border-bottom: 1px solid #303030;
 }
 .sheet-faq > h2 {
   margin: 18px 0 12px;
@@ -880,7 +890,7 @@ audio {
 .intro-copy { display: flex; flex-direction: column; min-width: 0; padding: 10px 0 0; }
 .profile-intro-row .intro-copy .sheet-opening-line { padding: 0; margin: 0; gap: 0; font-weight: 400; font-size: clamp(1rem, 2.25vw, 1.65rem); line-height: 1.55; letter-spacing: -0.035em; }
 .profile-intro-row .intro-copy .sheet-opening-line span { white-space: normal; }
-.sheet-counters { margin-top: auto; padding: 14px 0 4px; border-top: 1px solid #292929; color: #929292; font-size: .92rem; line-height: 1.8; font-variant-numeric: tabular-nums; }
+.sheet-counters { margin-top: auto; padding: 14px 0 4px; border-top: 1px solid #292929; color: #929292; font-size: 1.2rem; line-height: 1.8; font-variant-numeric: tabular-nums; }
 .sheet-counters span { color: #e0e0e0; font-weight: 600; }
 .sheet-contact-prominent { padding: 18px 20px; margin: 0 0 12px; }
 .contact-main { padding-bottom: 16px; gap: 12px; }
@@ -969,4 +979,80 @@ audio {
 
 .music-rating {
   flex: 0 0 auto;
+}
+
+/* Fit the three introduction lines to the right-hand column. */
+@media (min-width: 901px) {
+  .profile-intro-row .intro-copy {
+    container-type: inline-size;
+    padding-top: 4px;
+  }
+  .profile-intro-row .intro-copy .sheet-opening-line {
+    font-size: 5.25cqw;
+  }
+  .profile-intro-row .intro-copy .sheet-opening-line span {
+    white-space: nowrap;
+  }
+}
+
+
+/* Match the comparison labels to the responsive introduction typography. */
+.comparison-label-layer {
+  container-type: inline-size;
+}
+.comparison-label {
+  font-size: clamp(1rem, 2.25vw, 1.65rem);
+  padding: 0.4em 0.72em;
+}
+@media (min-width: 901px) {
+  .comparison-label {
+    /* Right-hand introduction column = 56% of sheet width minus 24px gap. */
+    font-size: calc(2.94cqw - 1.26px);
+  }
+}
+@media (max-width: 560px) {
+  .comparison-label {
+    font-size: clamp(1rem, 4.2vw, 1.3rem);
+    padding: 0.28em 0.55em;
+  }
+}
+
+/* Scale the sheet content only; the shared navigation retains its original size. */
+.sheet-page { zoom: 0.9; }
+
+/* Text below the comparison and the visit counter: +10% at the new scale. */
+.sheet-page .sheet-counters,
+.sheet-page .sheet-title-heading,
+.sheet-page .sheet-portfolio > h2,
+.sheet-page .sheet-clients > h2,
+.sheet-page .sheet-faq > h2 { font-size: 1.32rem; }
+.sheet-page .service-topline { font-size: 0.858rem; }
+.sheet-page .service-card h2 { font-size: 1.232rem; }
+.sheet-page .service-includes-label,
+.sheet-page .service-includes { font-size: 0.99rem; }
+.sheet-page .sheet-contact-prominent .sheet-contact-primary { font-size: 1.32rem; }
+.sheet-page .sheet-contact-prominent .sheet-contact-note { font-size: 1.1rem; }
+.sheet-page .sheet-wallets { font-size: 0.902rem; }
+.sheet-page .wallet-label { font-size: 0.99rem; }
+.sheet-page .wallet-row code { font-size: 0.902rem; }
+.sheet-page .wallet-copy { font-size: 0.825rem; }
+.sheet-page .portfolio-item figcaption { font-size: 0.825rem; }
+.sheet-page .client-list,
+.sheet-page .client-entry-link,
+.sheet-page .faq-item summary,
+.sheet-page .faq-answer p { font-size: 1.1rem; }
+.sheet-page .client-date { font-size: 0.858rem; }
+.sheet-page .client-link-indicator { font-size: 0.99rem; }
+.sheet-page .faq-item summary::after { font-size: 1.21rem; }
+@media (max-width: 700px) {
+  .sheet-page .client-date { font-size: 0.814rem; }
+}
+
+/* Before/after labels: 75% of their previous relative size. */
+.sheet-page .comparison-label { font-size: clamp(0.75rem, 1.6875vw, 1.2375rem); }
+@media (min-width: 901px) {
+  .sheet-page .comparison-label { font-size: calc(2.205cqw - 0.945px); }
+}
+@media (max-width: 560px) {
+  .sheet-page .comparison-label { font-size: clamp(0.75rem, 3.15vw, 0.975rem); }
 }

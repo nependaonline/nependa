@@ -24,6 +24,14 @@ if (location.protocol !== "file:" && cleanPaths[location.pathname]) {
         });
     }
 
+    function layoutZoom(element) {
+        const effective = Number(element.currentCSSZoom);
+        if (Number.isFinite(effective) && effective > 0) return effective;
+        const sheet = element.closest('.sheet-page');
+        const zoom = sheet ? parseFloat(getComputedStyle(sheet).zoom) : 1;
+        return Number.isFinite(zoom) && zoom > 0 ? zoom : 1;
+    }
+
     function clamp(value, min, max) {
         return Math.min(max, Math.max(min, value));
     }
@@ -233,7 +241,7 @@ if (location.protocol !== "file:" && cleanPaths[location.pathname]) {
                 animation = track.animate(
                     [
                         { transform: 'translate3d(0, 0, 0)' },
-                        { transform: 'translate3d(' + (-groupWidth) + 'px, 0, 0)' }
+                        { transform: 'translate3d(' + (-groupWidth / layoutZoom(track)) + 'px, 0, 0)' }
                     ],
                     { duration: animationDuration, iterations: Infinity, easing: 'linear' }
                 );
@@ -316,7 +324,7 @@ if (location.protocol !== "file:" && cleanPaths[location.pathname]) {
 
             summary.addEventListener('click', (event) => {
                 event.preventDefault();
-                const start = item.open ? panel.getBoundingClientRect().height : 0;
+                const start = item.open ? panel.getBoundingClientRect().height / layoutZoom(panel) : 0;
                 if (frame !== null) cancelAnimationFrame(frame);
                 frame = null;
                 desiredOpen = !desiredOpen;
@@ -325,7 +333,7 @@ if (location.protocol !== "file:" && cleanPaths[location.pathname]) {
                 // Keep details open until the closing animation finishes.
                 item.open = true;
                 panel.style.height = 'auto';
-                const end = desiredOpen ? panel.getBoundingClientRect().height : 0;
+                const end = desiredOpen ? panel.getBoundingClientRect().height / layoutZoom(panel) : 0;
                 panel.style.height = start + 'px';
                 const startTime = performance.now();
                 function tick(now) {
