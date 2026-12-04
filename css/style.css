@@ -1056,3 +1056,16 @@ audio {
 @media (max-width: 560px) {
   .sheet-page .comparison-label { font-size: clamp(0.75rem, 3.15vw, 0.975rem); }
 }
+
+/* Caption beneath the comparison video. */
+.sheet-page .sheet-intro > .comparison {
+  margin-bottom: 6px;
+}
+.sheet-page .comparison-caption {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: #929292;
+  line-height: 1.4;
+}
