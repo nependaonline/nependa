@@ -30,10 +30,90 @@
 .personal-page .fflags-item .faq-answer { display: block; height: auto; padding: 0; overflow: hidden; transition: none; }
 .personal-page .fflags-item pre { box-sizing: border-box; width: max-content; max-width: 100%; margin: 10px 0 0; padding: 10px 12px; border: 1px solid #303030; border-radius: 0; background: #080808; color: #c4c4c4; font: inherit; font-size: .85rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 </style>
+<style>
+.translation-notice {
+  margin: 0 0 20px;
+  color: #929292;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+.translation-notice[hidden] { display: none; }
+/* Let browser translators process a small probe without changing visible content. */
+.translation-probe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 1rem;
+  color: transparent !important;
+  pointer-events: none;
+  user-select: none;
+}
+.translation-probe * { color: transparent !important; }
+</style>
+
 </head>
 <body class="personal-site">
-<header class="site-header"><nav class="site-nav" aria-label="navegação principal"><a href="/" class="active" aria-current="page">sobre</a> <span aria-hidden="true">|</span> <a href="/diario">diario</a> <span aria-hidden="true">|</span> <a href="/sheet">sheet</a></nav></header>
-<main class="personal-page">
+<span id="translation-probe" class="translation-probe" lang="pt-BR" translate="yes" aria-hidden="true">Esta pagina esta escrita em portugues. A traducao automatica altera o sentido das frases originais.</span>
+<header class="site-header notranslate" translate="no"><nav class="site-nav" aria-label="navegação principal"><a href="/" class="active" aria-current="page">sobre</a> <span aria-hidden="true">|</span> <a href="/diario">diario</a> <span aria-hidden="true">|</span> <a href="/sheet">sheet</a></nav></header>
+<p id="translation-notice" class="translation-notice notranslate" lang="en" translate="no" hidden>browser translations are dogshit, send a screenshot of my website to any ai and tell it to translate it if you want to know what everything means</p>
+<script>
+(function () {
+    'use strict';
+    const root = document.documentElement;
+    const notice = document.getElementById('translation-notice');
+    const normalize = text => text.replace(/\s+/g, ' ').trim();
+    const probe = document.getElementById('translation-probe');
+    const originalProbe = 'Esta pagina esta escrita em portugues. A traducao automatica altera o sentido das frases originais.';
+    const translatedClass = element => element && (
+        element.classList.contains('translated-ltr') ||
+        element.classList.contains('translated-rtl')
+    );
+    // Browser translation can change the visible text without changing the page language.
+    const originalNavigation = ['sobre', 'diario', 'sheet'];
+    let probes = [];
+    function updateNotice() {
+        const lang = root.getAttribute('lang') || '';
+        const changedLanguage = lang !== '' && !/^pt(?:[-_]|$)/i.test(lang);
+        const links = Array.from(document.querySelectorAll('.site-nav a'));
+        const changedNavigation = links.length === originalNavigation.length &&
+            links.some((link, i) => normalize(link.textContent) !== originalNavigation[i]);
+        const changedText = probes.some(probe => {
+            const node = document.querySelectorAll(probe.selector)[probe.index];
+            return node && normalize(node.textContent) !== probe.original;
+        });
+        const changedProbe = probe && normalize(probe.textContent) !== originalProbe;
+        const translated = Boolean(changedProbe || changedLanguage || translatedClass(root) ||
+            translatedClass(document.body) || changedNavigation || changedText);
+        if (notice.hidden === translated) notice.hidden = !translated;
+    }
+    function observeOriginalContent() {
+        // These static text probes also cover translators that leave navigation unchanged.
+        if (!notice.hidden) return;
+        probes = ['main h2', 'main p'].flatMap(selector =>
+            Array.from(document.querySelectorAll(selector)).slice(0, 2).map((node, index) => ({
+                selector, index, original: normalize(node.textContent)
+            }))
+        );
+        updateNotice();
+    }
+    const observer = new MutationObserver(updateNotice);
+    observer.observe(root, {
+        attributes: true, attributeFilter: ['class', 'lang'],
+        childList: true, characterData: true, subtree: true
+    });
+    updateNotice();
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', observeOriginalContent, { once: true });
+    } else {
+        observeOriginalContent();
+    }
+}());
+</script>
+<main class="personal-page notranslate" translate="no">
   <div class="personal-hero">
     <div class="personal-socials"><ul class="personal-links">
 <li><a href="https://www.youtube.com/@nependa" rel="noopener noreferrer" target="_blank">meu canal</a></li>
