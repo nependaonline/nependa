@@ -329,6 +329,7 @@ if (location.protocol !== "file:" && cleanPaths[location.pathname]) {
                 frame = null;
                 desiredOpen = !desiredOpen;
                 summary.setAttribute('aria-expanded', String(desiredOpen));
+                if (desiredOpen && item.hasAttribute('data-fflags')) item.dispatchEvent(new Event('fflags-open', { bubbles: true }));
 
                 // Keep details open until the closing animation finishes.
                 item.open = true;
@@ -406,6 +407,29 @@ if (location.protocol !== "file:" && cleanPaths[location.pathname]) {
         sessionId = crypto.randomUUID(); put('nependa_session_id', sessionId);
     }
     put('nependa_session_ts', String(now));
+    // Independent 10-minute window for opening the Corestrap fflags.
+    if (page === 'index.html') {
+        const flagsKey = 'nependa_fflags_ts';
+        let flagsPending = false;
+        document.addEventListener('fflags-open', async () => {
+            if (get('eu') === '1' || flagsPending || Date.now() - Number(get(flagsKey) || 0) < timeout) return;
+            flagsPending = true;
+            const openedAt = Date.now();
+            let source = '';
+            try { if (document.referrer) source = new URL(document.referrer).hostname; } catch (_) {}
+            try {
+                const response = await fetch(endpoint + '/fflags-open', {
+                    method: 'POST', headers: {'Content-Type':'text/plain'},
+                    body: JSON.stringify({visitorId, eventId: crypto.randomUUID(), referrer: source}), keepalive: true
+                });
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.recorded === true) put(flagsKey, String(openedAt));
+                }
+            } catch (_) {} finally { flagsPending = false; }
+        });
+    }
+
     // Separate per-load sheet measurements: do not change the public visit counter.
     if (page === 'sheet.html') {
         const sheetViewId = crypto.randomUUID();
