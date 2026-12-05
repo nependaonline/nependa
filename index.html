@@ -20,6 +20,16 @@
   <meta name="twitter:card" content="summary">
 
 
+<style>
+/* Corestrap: inline link-style disclosure, scoped to the index. */
+.personal-page .fflags-item { display: inline; margin: 0; border: 0; background: transparent; }
+.personal-page .fflags-item summary { display: inline; padding: 0; margin: 0; border: 0; background: transparent; color: #e0e0e0; font: inherit; font-weight: normal; cursor: pointer; list-style: none; }
+.personal-page .fflags-item summary::after { content: none; display: none; }
+.personal-page .fflags-item summary::-webkit-details-marker { display: none; }
+.personal-page .fflags-item summary:hover { opacity: .8; }
+.personal-page .fflags-item .faq-answer { display: block; height: auto; padding: 0; overflow: hidden; transition: none; }
+.personal-page .fflags-item pre { box-sizing: border-box; width: max-content; max-width: 100%; margin: 10px 0 0; padding: 10px 12px; border: 1px solid #303030; border-radius: 0; background: #080808; color: #c4c4c4; font: inherit; font-size: .85rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+</style>
 </head>
 <body class="personal-site">
 <header class="site-header"><nav class="site-nav" aria-label="navegação principal"><a href="/" class="active" aria-current="page">sobre</a> <span aria-hidden="true">|</span> <a href="/diario">diario</a> <span aria-hidden="true">|</span> <a href="/sheet">sheet</a></nav></header>
@@ -122,7 +132,25 @@
 <li><img alt="" height="22" loading="lazy" src="assets/img/photopea.png" width="22"/> <a href="https://www.photopea.com/" rel="noopener noreferrer" target="_blank">photopea</a></li>
 <li><img alt="" height="22" loading="lazy" src="assets/img/arroxy.png" width="22"/> <a href="https://github.com/nooptr/arroxy" rel="noopener noreferrer" target="_blank">arroxy</a></li>
 <li><img alt="" height="22" loading="lazy" src="assets/img/mp3tag.png" width="22"/> <a href="https://mp3tag.en.softonic.com/" rel="noopener noreferrer" target="_blank">mp3tag</a></li>
-<li><img alt="" height="22" loading="lazy" src="assets/img/corestrap.png" width="22"/> <a href="https://corestrap.app/" rel="noopener noreferrer" target="_blank">corestrap</a></li>
+<li><img alt="" height="22" loading="lazy" src="assets/img/corestrap.png" width="22"/> <a href="https://corestrap.app/" rel="noopener noreferrer" target="_blank">corestrap</a> - <details class="faq-item fflags-item" data-fflags>
+<summary>minhas fflags</summary>
+<div class="faq-answer"><pre>{
+&quot;FFlagHandleAltEnterFullscreenManually&quot;: &quot;False&quot;,
+&quot;FIntDebugForceMSAASamples&quot;: &quot;8&quot;,
+&quot;FFlagDebugSkyGray&quot;: &quot;False&quot;,
+&quot;DFFlagDisableDPIScale&quot;: false,
+
+&quot;DFIntCSGLevelOfDetailSwitchingDistance&quot;: 250,
+&quot;DFIntCSGLevelOfDetailSwitchingDistanceL12&quot;: 500,
+&quot;DFIntCSGLevelOfDetailSwitchingDistanceL23&quot;: 750,
+&quot;DFIntCSGLevelOfDetailSwitchingDistanceL34&quot;: 1000,
+&quot;DFFlagDebugPauseVoxelizer&quot;: &quot;True&quot;,
+&quot;FIntFRMMaxGrassDistance&quot;: &quot;0&quot;,
+&quot;FIntFRMMinGrassDistance&quot;: &quot;0&quot;,
+&quot;FIntGrassMovementReducedMotionFactor&quot;: &quot;0&quot;,
+&quot;DFIntTextureQualityOverride&quot;: 1
+}</pre></div>
+</details></li>
 </ul>
 <!--
         <li><img src="assets/img/ffmpeg.png" style="width: auto; height: 1.2rem; position: relative; top: 4px;"> <a href="https://en.wikipedia.org/wiki/FFmpeg" target="_blank" rel="noopener noreferrer">ffmpeg</a></li>
@@ -150,6 +178,6 @@
 
   <footer class="personal-footer">pagina atualizada em 05/12/2026 as 13:39:36</footer>
 </main>
-<script defer src="java.js?v=first-visit-1"></script>
+<script defer src="java.js?v=fflags-1"></script>
 </body>
 </html>
