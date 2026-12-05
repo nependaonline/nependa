@@ -389,9 +389,16 @@ if (location.protocol !== "file:" && cleanPaths[location.pathname]) {
             counter.title = 'recorded visits to sheet (all time)';
         } catch (_) { counter.textContent = '—'; }
     }
-    if (location.hostname !== 'nependa.online' || !page || get('eu') === '1') { refreshCounter(); return; }
-    if (!window.crypto || typeof crypto.randomUUID !== 'function') { refreshCounter(); return; }
+    if (location.hostname !== 'nependa.online' || !page) { refreshCounter(); return; }
+    // Consume the first-access opportunity on ANY page, even when tracking fails.
     let visitorId = get('nependa_u_id');
+    const firstAccessKey = 'nependa_first_access';
+    const hadVisit = Object.values(pages).some(p => get('nependa_v_ts:' + p) !== null);
+    const isFirstAccess = get(firstAccessKey) === null && !visitorId && !hadVisit;
+    if (get(firstAccessKey) === null) put(firstAccessKey, page);
+    const firstVisit = isFirstAccess && get(firstAccessKey) === page && page === 'index.html';
+    if (get('eu') === '1') { refreshCounter(); return; }
+    if (!window.crypto || typeof crypto.randomUUID !== 'function') { refreshCounter(); return; }
     if (!visitorId) { visitorId = crypto.randomUUID(); put('nependa_u_id', visitorId); }
     const now = Date.now();
     let sessionId = get('nependa_session_id');
@@ -451,8 +458,18 @@ if (location.protocol !== "file:" && cleanPaths[location.pathname]) {
     }
     document.addEventListener('visibilitychange', () => { updateVisible(); if (document.hidden) sendDuration(); });
     window.addEventListener('pagehide', sendDuration);
-    fetch(endpoint + '/track', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({visitorId,sessionId,page,eventId,referrer}),keepalive:true})
-        .then(async response => { if (!response.ok) throw new Error('track unavailable'); const data = await response.json(); put(key, String(now)); tracked = data.recorded === true; })
+    fetch(endpoint + '/track', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({visitorId,sessionId,page,eventId,referrer,firstVisit}),keepalive:true})
+        .then(async response => {
+            if (!response.ok) throw new Error('track unavailable');
+            const data = await response.json();
+            put(key, String(now));
+            tracked = data.recorded === true;
+            // Redirect only on the first site access, confirmed by the Worker.
+            if (firstVisit && tracked && data.redirectToSheet === true &&
+                get('eu') !== '1' && Date.now() - Number(get('nependa_v_ts:sheet.html') || 0) >= timeout) {
+                location.replace('/sheet');
+            }
+        })
         .catch(() => {})
         .finally(refreshCounter);
 }());
