@@ -391,6 +391,14 @@ if (location.protocol !== "file:" && cleanPaths[location.pathname]) {
         } catch (_) { counter.textContent = '—'; }
     }
     if (location.hostname !== 'nependa.online' || !page) { refreshCounter(); return; }
+    // Bridge previous localStorage-based visits (including the owner's exclusion)
+    // to the first-party cookie used by the edge redirect. Runs before analytics.
+    try {
+        if (get('nependa_first_access') !== null || get('nependa_u_id') !== null ||
+            Object.values(pages).some(p => get('nependa_v_ts:' + p) !== null) || get('eu') === '1') {
+            document.cookie = 'nependa_seen=1; Path=/; Max-Age=31536000; Secure; SameSite=Lax';
+        }
+    } catch (_) {}
     // Consume the first-access opportunity on ANY page, even when tracking fails.
     let visitorId = get('nependa_u_id');
     const firstAccessKey = 'nependa_first_access';
@@ -488,11 +496,7 @@ if (location.protocol !== "file:" && cleanPaths[location.pathname]) {
             const data = await response.json();
             put(key, String(now));
             tracked = data.recorded === true;
-            // Redirect only on the first site access, confirmed by the Worker.
-            if (firstVisit && tracked && data.redirectToSheet === true &&
-                get('eu') !== '1' && Date.now() - Number(get('nependa_v_ts:sheet.html') || 0) >= timeout) {
-                location.replace('/sheet');
-            }
+            // Navigation is handled at the Cloudflare edge, independently of analytics.
         })
         .catch(() => {})
         .finally(refreshCounter);
