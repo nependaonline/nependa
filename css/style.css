@@ -1064,8 +1064,8 @@ audio {
 .sheet-page .comparison-caption {
   margin: 0 0 20px;
   text-align: center;
-  font-size: 0.82rem;
-  font-style: italic;
+  font-size: 0.99rem;
+  font-style: normal;
   color: #929292;
   line-height: 1.4;
 }
