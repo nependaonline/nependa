@@ -11,6 +11,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="css/style.css?v=ffmpeg-status-1" rel="stylesheet"/>
+<style>
+/* Keep both wallet addresses aligned under the longest currency label. */
+.sheet-contact-prominent .wallet-row { grid-template-columns: max-content minmax(0, 1fr) auto; }
+.sheet-contact-prominent .wallet-row .wallet-label { width: 11ch; white-space: nowrap; }
+@media (max-width: 560px) {
+  .sheet-contact-prominent .wallet-row .wallet-label { width: auto; }
+  .wallet-row-pyusd { grid-template-columns: 1fr auto; grid-template-areas: "label copy" "code code"; }
+}
+</style>
 <script defer src="java.js?v=first-visit-1"></script>
 <meta content="website" property="og:type"/>
 <meta content="nependa" property="og:title"/>
@@ -115,7 +124,7 @@
 </div>
 <div aria-label="crypto wallets" class="sheet-wallets">
 <div class="wallet-row"><span class="wallet-label">BTC</span><code>bc1qz7mxply2rjtj255fx509pnldnmpjprc3t5t7qa</code><button class="wallet-copy" type="button">copy</button></div>
-<div class="wallet-row"><span class="wallet-label" style="white-space: nowrap;">PYUSD&nbsp;(ETH)</span><code>0x0BD898F3776a271079BcC95bbcB507312dA8a2d0</code><button class="wallet-copy" type="button">copy</button></div>
+<div class="wallet-row wallet-row-pyusd"><span class="wallet-label" style="white-space: nowrap;">PYUSD&nbsp;(ETH)</span><code>0x0BD898F3776a271079BcC95bbcB507312dA8a2d0</code><button class="wallet-copy" type="button">copy</button></div>
 </div>
 </section>
 <section class="sheet-portfolio">
