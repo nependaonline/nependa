@@ -372,7 +372,7 @@ if (location.protocol !== "file:" && cleanPaths[location.pathname]) {
 (function () {
     'use strict';
     const endpoint = 'https://nependa-counter.nependa.workers.dev';
-    const pages = { '/': 'index.html', '/index.html': 'index.html', '/sheet.html': 'sheet.html', '/sheet': 'sheet.html', '/diario.html': 'diario.html', '/diario': 'diario.html' };
+    const pages = { '/': 'index.html', '/index.html': 'index.html', '/sheet.html': 'sheet.html', '/sheet': 'sheet.html', '/diario.html': 'diario.html', '/diario': 'diario.html', '/alt': 'alt.html', '/alt.html': 'alt.html' };
     const page = pages[location.pathname];
     const timeout = 10 * 60 * 1000;
     const counter = document.getElementById('visit-counter');
