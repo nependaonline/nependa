@@ -1,6 +1,7 @@
 const cleanPaths = {
     "/index.html": "/",
     "/sheet.html": "/sheet",
+    "/alt.html": "/alt",
     "/diario.html": "/diario"
 };
 
@@ -506,6 +507,7 @@ if (location.protocol === "file:") {
     const localPaths = {
         "/": "index.html",
         "/diario": "diario.html",
+        "/alt": "alt.html",
         "/sheet": "sheet.html"
     };
 

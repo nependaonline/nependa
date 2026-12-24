@@ -1069,3 +1069,38 @@ audio {
   color: #929292;
   line-height: 1.4;
 }
+
+/* alt.html */
+.alt-page { font-size: 1.2rem; line-height: 1.6; overflow-wrap: anywhere; }
+.alt-page p, .alt-page a, .alt-page ul { font-size: inherit; }
+.alt-page p { margin: 0 0 1em; }
+.alt-page h1 { margin: 1.25em 0 0; color: #ededed; line-height: 1.45; font-size: clamp(1.3rem, 3.3vw, 2.25rem); letter-spacing: -.045em; }
+.alt-page h1 strong { font-weight: inherit; white-space: nowrap; }
+.alt-page h2, .alt-page .answer { font-size: 1.32rem; line-height: 1.4; font-weight: bold; color: #ededed; }
+.alt-page h2 { margin: 0 0 .375em; }
+.alt-page section + section, .alt-page footer { margin-top: 3em; }
+.alt-page hr { margin: 2.75rem 0; border: 0; border-top: 1px solid #d1d1d1; }
+.alt-page .qa { border-left: 3px solid #fff; padding-left: .85rem; margin-bottom: 1.32rem; }
+.alt-page .qa .answer { margin: 0; }
+.alt-nav a, .alt-page a { font-weight: bold; }
+.alt-page li a::before { content: "→ "; }
+.alt-page blockquote { margin: .9em 0 0; font-size: 1.3rem; color: #eee; text-align: center; }
+.alt-page a, .alt-page a:hover, .alt-page a:focus-visible { color: #e0e0e0; text-decoration: none; }
+.alt-page a:hover { opacity: .8; }
+.alt-page a:focus-visible { outline: 1px solid #bdbdbd; outline-offset: 3px; }
+.alt-page .guesses-title { margin-top: 1.65rem; }
+.alt-page .guess { margin-bottom: .75em; }
+.alt-page .guess.last { margin-bottom: 1.65rem; }
+.alt-page ul { margin: 0 0 1.5em; }
+.alt-page li { margin: .35em 0; }
+.alt-page figure { min-width: 0; margin: 0; }
+.alt-page iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #111; }
+.alt-page .videos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1em; margin: 1.5em auto; }
+.alt-page .single { grid-template-columns: 1fr; max-width: 720px; margin-block: 2.442rem; }
+.alt-page strong { color: #ededed; }
+.alt-page .updated { text-align: center; }
+@media (max-width: 700px) {
+  .alt-page .videos { grid-template-columns: 1fr; }
+  .alt-page section + section, .alt-page footer { margin-top: 2em; }
+  .alt-page hr { margin: 1.925rem 0; }
+}
